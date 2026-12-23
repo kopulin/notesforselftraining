@@ -23,6 +23,11 @@ features:
   - title: 01｜編組
     details: 步兵排與班的任務、能力、限制與編組，各職務的責任，前進觀測官與醫務兵
     link: /atp-3-21.8/01-organization
+  - title: 02｜作戰計畫與準備
+    details: 本章未翻譯，請參考英文原文（PDF 頁 43–81）
+  - title: 03｜運動與機動
+    details: 路線選擇與導航、伍班排運動隊形、行進與躍進監視、火力基礎組與躍進組
+    link: /atp-3-21.8/03-movement-maneuver
 ---
 
 <div class="draft-banner">
@@ -31,7 +36,7 @@ features:
 
 ## 關於本手冊
 
-本頁是美國陸軍 **ATP 3-21.8《Infantry Rifle Platoon and Squad》** 的逐章繁體中文翻譯。原書共 8 章與 5 個附錄，譯文逐章完成後陸續加入。
+本頁是美國陸軍 **ATP 3-21.8《Infantry Rifle Platoon and Squad》** 的逐章繁體中文翻譯。原書共 8 章與 5 個附錄，譯文逐章完成後陸續加入。第 2 章「作戰計畫與準備」未翻譯，請參考英文原文。
 
 ### 翻譯體例
 

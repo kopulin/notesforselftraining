@@ -118,7 +118,8 @@ const ipsSidebar = [
     text: '正文',
     collapsed: false,
     items: [
-      { text: '01｜編組', link: `${IPS}01-organization` }
+      { text: '01｜編組', link: `${IPS}01-organization` },
+      { text: '03｜運動與機動', link: `${IPS}03-movement-maneuver` }
     ]
   }
 ]
