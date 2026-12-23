@@ -107,9 +107,9 @@ const tcSidebar = [
 
 export default defineConfig({
   lang: 'zh-TW',
-  title: '手冊中文譯本',
+  title: '自主訓練知識庫',
   description:
-    '美軍準則手冊逐章繁體中文翻譯（ATP 4-02.11、TC 3-21.76），僅供訓練參考。',
+    '急救、步兵與核生化防護的手冊翻譯與個人筆記，僅供訓練參考。',
 
   base: '/notesforselftraining/',
   cleanUrls: true,
@@ -125,12 +125,21 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    siteTitle: '手冊中文譯本',
+    siteTitle: '自主訓練知識庫',
     nav: [
       { text: '首頁', link: '/' },
-      { text: 'Casualty Response', link: ATP },
-      { text: 'Ranger Handbook', link: TC },
-      { text: 'ATP 原文勘誤', link: '/errata' }
+      {
+        text: '急救',
+        items: [
+          { text: '急救知識查找', link: 'https://kopulin.github.io/tccc-notes/', target: '_self' },
+          { text: 'ATP 4-02.11 傷患處置', link: ATP },
+          { text: 'ATP 4-02.11 原文勘誤', link: '/errata' }
+        ]
+      },
+      {
+        text: '步兵',
+        items: [{ text: 'TC 3-21.76 遊騎兵手冊', link: TC }]
+      }
     ],
 
     sidebar: {
@@ -169,7 +178,7 @@ export default defineConfig({
 
     footer: {
       message:
-        '原文為美國聯邦政府公開刊物（ATP 4-02.11、TC 3-21.76，U.S. Government work，公有領域）。本站僅提供非官方繁體中文翻譯，僅供訓練參考，實際操作一律以英文原文為準。',
+        '翻譯手冊原文為美國聯邦政府公開刊物（ATP 4-02.11、TC 3-21.76，U.S. Government work，公有領域）。譯文非官方版本，僅供訓練參考，實際操作一律以英文原文為準。',
       copyright: '譯文 © 2026 kopulin｜依原文授權以公有領域方式釋出'
     }
   },

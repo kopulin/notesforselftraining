@@ -14,3 +14,6 @@
 node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+
+# 地面導航 TC 3-25.26 標示限制散布，僅供自行閱讀，不進公開 repo
+TC*3-25.26*
