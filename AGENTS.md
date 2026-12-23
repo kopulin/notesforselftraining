@@ -20,6 +20,7 @@
 |------|------|------|
 | ATP 4-02.11《Casualty Response (TCCC and First Aid)》 | 譯文 [`docs/atp-4-02.11/`](docs/atp-4-02.11/)　原始 PDF [`ATP_4-02.11/`](ATP_4-02.11/) | 翻譯完成，網站已架設。**暫緩（2026-12-23）**：內容涵蓋到 CLS（Tier 2），使用者要找的是 CLS 以上的教材，先不排後續驗收；已上線頁面保留 |
 | TC 3-21.76《Ranger Handbook》 | 譯文 [`docs/ranger-handbook/`](docs/ranger-handbook/)　原始 PDF [`TC_3-21.76/`](TC_3-21.76/) | 翻譯完成，網站已架設，**145 張圖片已抽出並嵌入**（2026-09-20），待逐章內容驗收 |
+| ATP 3-21.8《Infantry Rifle Platoon and Squad》 | 譯文 [`docs/atp-3-21.8/`](docs/atp-3-21.8/)　原始 PDF 在使用者本機，未進 repo | 前言與第 1 章已翻譯，待驗收；第 2–8 章、附錄 A–E、詞彙表未翻譯。尚未上線 |
 
 ATP 4-02.11 章節（檔案欄為架站後的 canonical 檔名）：
 
