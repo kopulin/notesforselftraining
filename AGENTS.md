@@ -18,7 +18,7 @@
 
 | 文件 | 位置 | 狀態 |
 |------|------|------|
-| ATP 4-02.11《Casualty Response (TCCC and First Aid)》 | 譯文 [`docs/atp-4-02.11/`](docs/atp-4-02.11/)　原始 PDF [`ATP_4-02.11/`](ATP_4-02.11/) | 翻譯完成，網站已架設 |
+| ATP 4-02.11《Casualty Response (TCCC and First Aid)》 | 譯文 [`docs/atp-4-02.11/`](docs/atp-4-02.11/)　原始 PDF [`ATP_4-02.11/`](ATP_4-02.11/) | 翻譯完成，網站已架設。**暫緩（2026-12-23）**：內容涵蓋到 CLS（Tier 2），使用者要找的是 CLS 以上的教材，先不排後續驗收；已上線頁面保留 |
 | TC 3-21.76《Ranger Handbook》 | 譯文 [`docs/ranger-handbook/`](docs/ranger-handbook/)　原始 PDF [`TC_3-21.76/`](TC_3-21.76/) | 翻譯完成，網站已架設，**145 張圖片已抽出並嵌入**（2026-09-20），待逐章內容驗收 |
 
 ATP 4-02.11 章節（檔案欄為架站後的 canonical 檔名）：

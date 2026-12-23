@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-23 — ATP 4-02.11 暫緩
+
+- **使用者決定**：ATP 4-02.11 先擺著，只做註記。
+- **原因**：這本涵蓋到 CLS（Tier 2，戰鬥救護員），使用者需要的是 CLS 以上的教材。
+- **影響**：已上線的頁面不下架、不更動；逐章驗收與術語統一暫不排入。
+- **待辦**：另找 CLS 以上（CMC 等級）的教材。
+
+---
+
 ## 2026-11-07 — 專案改名：Document_Traslate → notesforselftraining
 
 由 Claude Code 執行。使用者希望網站網址改為 `https://kopulin.github.io/notesforselftraining/`。GitHub Pages 的專案網址固定是 `<user>.github.io/<repo 名>/`，所以做法是**把 GitHub repo 本身改名**（保留全部歷史，不另建新 repo）。
