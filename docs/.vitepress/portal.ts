@@ -47,7 +47,8 @@ export const portal: PortalGroup[] = [
         code: 'ATP 3-21.8',
         title: '步兵排與班',
         details: 'Infantry Rifle Platoon and Squad。計畫、行進、攻擊、防禦與巡邏。',
-        kind: '翻譯'
+        kind: '翻譯',
+        link: '/atp-3-21.8/'
       },
       {
         code: 'TC 3-25.26',

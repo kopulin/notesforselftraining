@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 
 const ATP = '/atp-4-02.11/'
 const TC = '/ranger-handbook/'
+const IPS = '/atp-3-21.8/'
 
 const atpSidebar = [
   {
@@ -105,6 +106,23 @@ const tcSidebar = [
   }
 ]
 
+const ipsSidebar = [
+  {
+    text: '書前',
+    collapsed: false,
+    items: [
+      { text: '前言與導言', link: `${IPS}00-preface-introduction` }
+    ]
+  },
+  {
+    text: '正文',
+    collapsed: false,
+    items: [
+      { text: '01｜編組', link: `${IPS}01-organization` }
+    ]
+  }
+]
+
 export default defineConfig({
   lang: 'zh-TW',
   title: '自主訓練知識庫',
@@ -138,14 +156,18 @@ export default defineConfig({
       },
       {
         text: '步兵',
-        items: [{ text: 'TC 3-21.76 遊騎兵手冊', link: TC }]
+        items: [
+          { text: 'TC 3-21.76 遊騎兵手冊', link: TC },
+          { text: 'ATP 3-21.8 步兵排與班', link: IPS }
+        ]
       }
     ],
 
     sidebar: {
       [ATP]: atpSidebar,
       '/errata': atpSidebar,
-      [TC]: tcSidebar
+      [TC]: tcSidebar,
+      [IPS]: ipsSidebar
     },
 
     search: {
@@ -178,7 +200,7 @@ export default defineConfig({
 
     footer: {
       message:
-        '翻譯手冊原文為美國聯邦政府公開刊物（ATP 4-02.11、TC 3-21.76，U.S. Government work，公有領域）。譯文非官方版本，僅供訓練參考，實際操作一律以英文原文為準。',
+        '翻譯手冊原文為美國聯邦政府公開刊物（ATP 4-02.11、TC 3-21.76、ATP 3-21.8，U.S. Government work，公有領域）。譯文非官方版本，僅供訓練參考，實際操作一律以英文原文為準。',
       copyright: '譯文 © 2026 kopulin｜依原文授權以公有領域方式釋出'
     }
   },
