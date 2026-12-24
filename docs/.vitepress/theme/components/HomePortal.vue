@@ -24,7 +24,7 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
             <span class="details">{{ i.details }}</span>
             <span class="tags">
               <span :class="['tag', i.kind === '翻譯' ? 'translation' : 'note']">{{ i.kind }}</span>
-              <span v-if="!i.link" class="tag status">準備中</span>
+              <span v-if="i.status || !i.link" class="tag status">{{ i.status ?? '準備中' }}</span>
             </span>
           </component>
         </li>

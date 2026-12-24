@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 
 const ATP = '/atp-4-02.11/'
 const TC = '/ranger-handbook/'
+const NAV = '/tc-3-25.26/'
 
 const atpSidebar = [
   {
@@ -105,6 +106,58 @@ const tcSidebar = [
   }
 ]
 
+const navSidebar = [
+  {
+    text: '第一部　地圖判讀',
+    collapsed: false,
+    items: [
+      { text: '01｜訓練策略', link: `${NAV}01-training-strategy` },
+      { text: '02｜地圖', link: `${NAV}02-maps` },
+      { text: '03｜圖廓資料與符號', link: `${NAV}03-marginal-information-symbols` },
+      { text: '04｜方格', link: `${NAV}04-grids` },
+      { text: '05｜比例尺與距離', link: `${NAV}05-scale-distance` },
+      { text: '06｜方向', link: `${NAV}06-directions` },
+      { text: '07｜透明圖', link: `${NAV}07-overlays` }
+    ]
+  },
+  {
+    text: '第二部　地面導航',
+    collapsed: false,
+    items: [
+      { text: '08｜導航裝備與方法', link: `${NAV}08-navigation-equipment-methods` },
+      { text: '09｜標高與起伏', link: `${NAV}09-elevation-relief` },
+      { text: '10｜地形對照', link: `${NAV}10-terrain-association` },
+      { text: '11｜乘車地面導航', link: `${NAV}11-mounted-land-navigation` },
+      { text: '12｜各類地形的導航', link: `${NAV}12-terrain-types` },
+      { text: '13｜單位訓練計畫擬訂', link: `${NAV}13-unit-training` }
+    ]
+  },
+  {
+    text: '附錄',
+    collapsed: false,
+    items: [
+      { text: 'A｜地圖折疊技巧', link: `${NAV}app-a-map-folding` },
+      { text: 'B｜聯合作戰圖', link: `${NAV}app-b-joint-operations-graphics` },
+      { text: 'C｜外國地圖', link: `${NAV}app-c-foreign-maps` },
+      { text: 'D｜草圖', link: `${NAV}app-d-sketches` },
+      { text: 'E｜度量單位與換算係數', link: `${NAV}app-e-units-of-measure` },
+      { text: 'F｜M2 指北針', link: `${NAV}app-f-m2-compass` },
+      { text: 'G｜全球定位系統', link: `${NAV}app-g-gps` },
+      { text: 'H｜精密輕型 GPS 接收機（PLGR）', link: `${NAV}app-h-plgr` },
+      { text: 'I｜國防先進 GPS 接收機（DAGR）', link: `${NAV}app-i-dagr` },
+      { text: 'J｜定向運動', link: `${NAV}app-j-orienteering` },
+      { text: 'K｜其他輔助裝備', link: `${NAV}app-k-additional-aids` }
+    ]
+  },
+  {
+    text: '書後',
+    collapsed: false,
+    items: [
+      { text: '縮寫詞彙表', link: `${NAV}glossary` }
+    ]
+  }
+]
+
 export default defineConfig({
   lang: 'zh-TW',
   title: '自主訓練知識庫',
@@ -138,14 +191,18 @@ export default defineConfig({
       },
       {
         text: '步兵',
-        items: [{ text: 'TC 3-21.76 遊騎兵手冊', link: TC }]
+        items: [
+          { text: 'TC 3-21.76 遊騎兵手冊', link: TC },
+          { text: 'TC 3-25.26 地圖判讀與地面導航', link: NAV }
+        ]
       }
     ],
 
     sidebar: {
       [ATP]: atpSidebar,
       '/errata': atpSidebar,
-      [TC]: tcSidebar
+      [TC]: tcSidebar,
+      [NAV]: navSidebar
     },
 
     search: {
