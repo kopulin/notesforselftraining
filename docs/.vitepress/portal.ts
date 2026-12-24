@@ -6,6 +6,7 @@ export interface PortalItem {
   details: string
   kind: '翻譯' | '個人筆記'
   link?: string       // 站內用 '/…/'，其他網站用完整網址；不填＝準備中，卡片不可點
+  status?: string     // 有連結但尚未完成時的標籤，例如 '待驗收'
 }
 
 export interface PortalGroup {
@@ -53,7 +54,9 @@ export const portal: PortalGroup[] = [
         code: 'TC 3-25.26',
         title: '地圖判讀與地面導航',
         details: 'Map Reading and Land Navigation。地圖、方位、地形判斷與導航。',
-        kind: '翻譯'
+        kind: '翻譯',
+        link: '/tc-3-25.26/',
+        status: '待驗收'
       }
     ]
   },
