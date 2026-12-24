@@ -195,7 +195,8 @@ export default defineConfig({
           { text: 'TC 3-21.76 遊騎兵手冊', link: TC },
           { text: 'TC 3-25.26 地圖判讀與地面導航', link: NAV }
         ]
-      }
+      },
+      { text: '術語表', link: '/glossary' }
     ],
 
     sidebar: {

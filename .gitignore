@@ -15,5 +15,8 @@ node_modules/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 
+# 術語表資料，建置時由 tools/gen_glossary.py 產生
+docs/.vitepress/glossary.json
+
 # 地面導航 TC 3-25.26 原始 PDF 標示限制散布，不上傳；譯文在 docs/tc-3-25.26/
 TC*3-25.26*.pdf
