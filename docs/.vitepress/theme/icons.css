@@ -1,0 +1,59 @@
+/* 圖示取自 Figma「Library for ClaudeCode」的 Icon Farm，SVG 保持原檔不改。
+   用法：<span class="ui-icon icon-map"></span>，顏色跟著文字色走。
+   新增圖示：SVG 放進 icons/，再於下方加一行。 */
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-casualty { --icon: url(./icons/casualty.svg); }
+.icon-stretcher { --icon: url(./icons/stretcher.svg); }
+.icon-tccc { --icon: url(./icons/tccc.svg); }
+.icon-tourniquet { --icon: url(./icons/tourniquet.svg); }
+.icon-airway { --icon: url(./icons/airway.svg); }
+.icon-breathing { --icon: url(./icons/breathing.svg); }
+.icon-heart { --icon: url(./icons/heart.svg); }
+.icon-snow { --icon: url(./icons/snow.svg); }
+.icon-medic { --icon: url(./icons/medic.svg); }
+.icon-eye { --icon: url(./icons/eye.svg); }
+.icon-head-injury { --icon: url(./icons/head-injury.svg); }
+.icon-fire { --icon: url(./icons/fire.svg); }
+.icon-fracture { --icon: url(./icons/fracture.svg); }
+.icon-bandage { --icon: url(./icons/bandage.svg); }
+.icon-bp-meter { --icon: url(./icons/bp-meter.svg); }
+.icon-bug { --icon: url(./icons/bug.svg); }
+.icon-sun { --icon: url(./icons/sun.svg); }
+.icon-blood-test { --icon: url(./icons/blood-test.svg); }
+.icon-radiation { --icon: url(./icons/radiation.svg); }
+.icon-brain { --icon: url(./icons/brain.svg); }
+.icon-first-aid { --icon: url(./icons/first-aid.svg); }
+.icon-toolbox { --icon: url(./icons/toolbox.svg); }
+.icon-medal { --icon: url(./icons/medal.svg); }
+.icon-commando { --icon: url(./icons/commando.svg); }
+.icon-checklist { --icon: url(./icons/checklist.svg); }
+.icon-artillery { --icon: url(./icons/artillery.svg); }
+.icon-radio { --icon: url(./icons/radio.svg); }
+.icon-collapse { --icon: url(./icons/collapse.svg); }
+.icon-route { --icon: url(./icons/route.svg); }
+.icon-nvg { --icon: url(./icons/nvg.svg); }
+.icon-rifle { --icon: url(./icons/rifle.svg); }
+.icon-link { --icon: url(./icons/link.svg); }
+.icon-machine-gun { --icon: url(./icons/machine-gun.svg); }
+.icon-building { --icon: url(./icons/building.svg); }
+.icon-flood { --icon: url(./icons/flood.svg); }
+.icon-vehicle { --icon: url(./icons/vehicle.svg); }
+.icon-helicopter { --icon: url(./icons/helicopter.svg); }
+.icon-folder { --icon: url(./icons/folder.svg); }
+.icon-cards { --icon: url(./icons/cards.svg); }
+.icon-book { --icon: url(./icons/book.svg); }
+.icon-map { --icon: url(./icons/map.svg); }
+.icon-gas-mask { --icon: url(./icons/gas-mask.svg); }
+.icon-alert { --icon: url(./icons/alert.svg); }
+.icon-attention { --icon: url(./icons/attention.svg); }
+.icon-information { --icon: url(./icons/information.svg); }
+.icon-search { --icon: url(./icons/search.svg); }
