@@ -19,6 +19,10 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
             :target="i.link ? '_self' : undefined"
             :class="['card', { planned: !i.link }]"
           >
+            <span class="top">
+              <span class="tile"><span :class="['ui-icon', `icon-${i.icon}`]" /></span>
+              <span v-if="i.link" :class="['ui-icon', 'go', i.link.startsWith('/') ? 'icon-arrow-right' : 'icon-new-window']" />
+            </span>
             <span class="code">{{ i.code }}</span>
             <span class="title">{{ i.title }}</span>
             <span class="details">{{ i.details }}</span>
@@ -39,10 +43,9 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
 
 .group-title {
   margin: 0 0 16px;
-  padding: 0 0 8px;
+  padding: 0;
   border-top: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 28px;
   color: var(--vp-c-text-1);
@@ -66,26 +69,50 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
   flex-direction: column;
   height: 100%;
   padding: 20px;
-  border: 1px solid transparent;
-  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ui-radius-card);
+  background: var(--ui-card-bg);
   color: inherit;
+  font-weight: 400;
   text-decoration: none;
-  transition: border-color 150ms ease;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
-a.card:hover { border-color: var(--vp-c-brand-1); }
+a.card:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
 a.card:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 
+.top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+.tile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--ui-radius);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.tile .ui-icon { width: 36px; height: 36px; }
+.go { color: var(--vp-c-text-3); transition: color 200ms ease, transform 200ms ease; }
+.go.icon-new-window { width: 22px; height: 22px; }
+a.card:hover .go { color: var(--vp-c-brand-1); }
+a.card:hover .go.icon-arrow-right { transform: translateX(2px); }
+
 .code { font-size: 12px; line-height: 16px; color: var(--vp-c-text-2); }
-.title { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 26px; color: var(--vp-c-text-1); }
-a.card:hover .title { color: var(--vp-c-brand-1); }
-.details { margin: 8px 0 20px; font-size: 14px; line-height: 22px; color: var(--vp-c-text-2); }
+.title { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 28px; color: var(--vp-c-text-1); }
+.details { margin: 4px 0 20px; font-size: 14px; line-height: 22px; color: var(--vp-c-text-2); }
 
-.tags { display: flex; gap: 8px; margin-top: auto; }
-.tag { padding: 2px 8px; border: 1px solid transparent; font-size: 12px; line-height: 18px; }
+.tags { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--vp-c-divider); }
+.tag { padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 20px; }
 .tag.translation { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-.tag.note { background: var(--vp-c-bg-mute); color: var(--vp-c-text-1); }
-.tag.status { border-color: var(--vp-c-text-2); color: var(--vp-c-text-2); }
+.tag.note { background: var(--ui-tag-bg); color: var(--vp-c-text-1); }
+.tag.status { background: var(--ui-caution-bg); color: var(--ui-caution-text); }
 
-.card.planned { background: transparent; border: 1px dashed var(--vp-c-divider); }
+.card.planned { border-color: transparent; background: var(--vp-c-bg-soft); }
 .card.planned .title { color: var(--vp-c-text-2); }
+.card.planned .tile { background: var(--ui-tag-bg); color: var(--vp-c-text-2); }
+.card.planned .tag { background: var(--ui-tag-bg); color: var(--vp-c-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .go { transition: none; }
+  a.card:hover .go.icon-arrow-right { transform: none; }
+}
 </style>

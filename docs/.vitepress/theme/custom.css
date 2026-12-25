@@ -28,6 +28,27 @@
 
   --vp-c-divider:    #e0e0e0;  /* Hairline */
   --vp-c-border:     #e0e0e0;
+
+  /* 元件細節（參考 Figma「Library for ClaudeCode」的 Web Component） */
+  --ui-radius:       8px;   /* 按鈕、輸入框、選單、提示區塊 */
+  --ui-radius-card:  16px;  /* 卡片 */
+  --ui-card-bg:      #ffffff;
+  --ui-border-hover: #a8a8a8;
+  --ui-shadow-card:  0 4px 8px rgba(22, 22, 22, 0.06), 0 1px 3px rgba(22, 22, 22, 0.08);
+  --ui-tag-bg:       #ececec;
+  --ui-caution-bg:     rgba(241, 194, 27, 0.16);
+  --ui-caution-border: rgba(241, 194, 27, 0.55);
+  --ui-caution-text:   #684e00;
+
+  --vp-shadow-3: 0 4px 12px rgba(22, 22, 22, 0.12);
+  --vp-button-brand-active-bg: #022d0d;
+  --vp-button-alt-bg:           transparent;
+  --vp-button-alt-border:       var(--vp-c-divider);
+  --vp-button-alt-text:         var(--vp-c-text-1);
+  --vp-button-alt-hover-bg:     var(--vp-c-bg-soft);
+  --vp-button-alt-hover-border: var(--ui-border-hover);
+  --vp-button-alt-active-bg:     var(--vp-c-bg-mute);
+  --vp-button-alt-active-border: var(--ui-border-hover);
 }
 
 /* ── Dark Mode 色彩 ──
@@ -49,6 +70,15 @@
 
   --vp-c-divider:    #393939;
   --vp-c-border:     #393939;
+
+  --ui-card-bg:      #1e1e1e;
+  --ui-border-hover: #6f6f6f;
+  --ui-shadow-card:  0 4px 12px rgba(0, 0, 0, 0.4);
+  --ui-tag-bg:       #393939;
+  --ui-caution-bg:     rgba(241, 194, 27, 0.12);
+  --ui-caution-border: rgba(241, 194, 27, 0.35);
+  --ui-caution-text:   #f1c21b;
+  --vp-shadow-3: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 /* ── Carbon Letter-spacing ── */
@@ -56,60 +86,151 @@ body {
   letter-spacing: 0.16px;
 }
 
-/* ── 方角（覆蓋 VitePress 預設圓角）── */
-:root {
-  --vp-border-radius:       0px;
-  --vp-input-border-radius: 0px;
-}
+/* ── 圓角 ── */
+/* 重複 class 是為了蓋過 VitePress 元件內的 scoped 樣式 */
+.VPButton.VPButton.medium,
+.VPNavBarSearch .DocSearch-Button { border-radius: var(--ui-radius); }
+.vp-doc :not(pre) > code { border-radius: 4px; }
+.vp-doc div[class*='language-'] { border-radius: var(--ui-radius); }
 
-.VPButton,
-.VPNavBarSearch .DocSearch-Button,
-.vp-doc code,
-.vp-doc pre {
-  border-radius: 0 !important;
-}
+.VPButton.VPButton { font-weight: 500; }
 
-/* ── Search input：Carbon 底線 focus 風格 ── */
-.VPNavBarSearchButton:focus-visible {
+/* ── 導覽列下拉選單 ── */
+.VPMenu.VPMenu { padding: 4px; border-radius: var(--ui-radius); }
+.VPMenu .VPMenuLink .link { padding: 4px 16px; border-radius: 6px; font-weight: 400; }
+.VPMenu .VPMenuLink .link:hover { background-color: var(--vp-c-bg-soft); }
+.dark .VPMenu .VPMenuLink .link:hover { background-color: var(--vp-c-bg-mute); }
+
+:is(.VPButton, .VPNavBarSearch .DocSearch-Button, .VPMenuLink .link, .VPSidebarItem .link, .VPFeature.link, .pager-link):focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 0;
+  outline-offset: 2px;
 }
 
-/* ── Sidebar active item：左側 accent line ── */
-.VPSidebarItem.is-active > .item > .VPLink {
-  border-left: 3px solid var(--vp-c-brand-1);
-  padding-left: 13px !important;
-  color: var(--vp-c-text-1) !important;
+/* ── 側欄：整列圓角底色，選取時文字不位移 ── */
+.VPSidebarItem.level-1 > .item > .link {
+  margin: 1px -12px;
+  padding: 0 12px;
+  border-radius: var(--ui-radius);
+  transition: background-color 150ms ease;
 }
+.VPSidebarItem.level-1 > .item > .link:hover { background-color: var(--vp-c-bg-mute); }
+.VPSidebarItem.level-1.is-active > .item > .link { background-color: var(--vp-c-brand-soft); }
+.VPSidebar .VPSidebarItem.level-1 .text { font-weight: 400; }
+.VPSidebar .VPSidebarItem.level-1.is-active > .item > .link > .text { font-weight: 600; }
+.VPSidebar .VPSidebarItem.level-0 > .item > .text { font-size: 13px; font-weight: 600; }
+
+/* ── 首頁大標 ── */
+.VPHero .heading .name,
+.VPHero .heading .text {
+  max-width: 100%;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: 0;
+}
+.VPHero .main .tagline { max-width: 100%; font-size: 16px; font-weight: 400; line-height: 26px; }
+@media (min-width: 640px) {
+  .VPHero { padding-bottom: 48px !important; }
+  .VPHero .heading .name,
+  .VPHero .heading .text { font-size: 40px; line-height: 52px; }
+  .VPHero .main .tagline { font-size: 18px; line-height: 28px; }
+}
+
+/* ── 手冊首頁的章節卡片 ── */
+.VPFeature.VPLink,
+.VPFeature {
+  border-color: var(--vp-c-divider);
+  border-radius: var(--ui-radius-card);
+  background-color: var(--ui-card-bg);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.VPFeature.link:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
+.VPFeature .box { padding: 20px; }
+.VPFeature .icon {
+  margin-bottom: 16px;
+  border-radius: var(--ui-radius);
+  background-color: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.VPFeature .icon .ui-icon { width: 36px; height: 36px; }
+.VPFeature .details { padding-top: 4px; font-weight: 400; line-height: 22px; }
+
+/* ── 上一章／下一章 ── */
+.VPDocFooter .pager-link { border-radius: var(--ui-radius); }
+.VPDocFooter .pager-link:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
 
 /* ── 標題字重 Carbon 風格 ── */
 .vp-doc h1 { font-weight: 400; }
 .vp-doc h2 { font-weight: 400; }
 .vp-doc h3 { font-weight: 600; }
 
+/* h2 本身已有上框線，緊鄰的分隔線不重複顯示 */
+.vp-doc hr:has(+ h2) { display: none; }
+
+/* 章首的來源說明 */
+.vp-doc h1 + blockquote + hr { display: none; }
+.vp-doc h1 + blockquote {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-left: 0;
+  border-radius: var(--ui-radius);
+}
+.vp-doc h1 + blockquote > p { font-size: 13px; line-height: 22px; }
+
 /* ── Draft banner（在 status: draft 頁面使用）──
    用法：在 md 檔頁面頂部加入
    <div class="draft-banner">⚠️ 本章內容為草稿，尚未完整審閱</div>
    ── */
 .draft-banner {
-  background: #f1c21b;
-  color: #161616;
-  padding: 10px 16px;
+  position: relative;
   margin-bottom: 24px;
+  padding: 12px 20px 12px 52px;
+  border: 1px solid var(--ui-caution-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-caution-bg);
+  color: var(--vp-c-text-1);
   font-size: 14px;
-  font-weight: 600;
+  line-height: 24px;
+}
+.draft-banner::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  width: 28px;
+  height: 28px;
+  background: var(--ui-caution-text);
+  -webkit-mask: url(./icons/alert.svg) center / contain no-repeat;
+  mask: url(./icons/alert.svg) center / contain no-repeat;
 }
 
 /* ── Callout 區塊 ──
    用法：::: tip / ::: warning / ::: danger
    ── */
-.vp-doc .custom-block.tip    { border-left-color: var(--vp-c-brand-1); }
-.vp-doc .custom-block.warning { border-left-color: #f1c21b; }
-.vp-doc .custom-block.danger  { border-left-color: #da1e28; }
+.vp-doc .custom-block { padding: 16px 20px 8px; border-radius: var(--ui-radius); }
+.vp-doc .custom-block-title { display: flex; align-items: center; gap: 6px; }
+.vp-doc .custom-block-title::before {
+  content: '';
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -4px;
+  background: currentColor;
+  -webkit-mask: var(--block-icon, url(./icons/information.svg)) center / contain no-repeat;
+  mask: var(--block-icon, url(./icons/information.svg)) center / contain no-repeat;
+}
+.vp-doc .custom-block.warning { --block-icon: url(./icons/attention.svg); border-color: var(--ui-caution-border); background: var(--ui-caution-bg); }
+.vp-doc .custom-block.warning .custom-block-title { color: var(--ui-caution-text); }
+.vp-doc .custom-block.danger { --block-icon: url(./icons/alert.svg); border-color: rgba(218, 30, 40, 0.3); background: rgba(218, 30, 40, 0.06); }
+.vp-doc .custom-block.danger .custom-block-title { color: #da1e28; }
+.dark .vp-doc .custom-block.danger { border-color: rgba(255, 131, 137, 0.35); background: rgba(218, 30, 40, 0.14); }
+.dark .vp-doc .custom-block.danger .custom-block-title { color: #ff8389; }
+.vp-doc .custom-block:is(.warning, .danger) { color: var(--vp-c-text-1); }
 
 /* ── Table 樣式 ── */
 .vp-doc table {
-  border-collapse: collapse !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
   width: 100% !important;
   max-width: 100% !important;
   display: table !important;
@@ -118,18 +239,21 @@ body {
 }
 
 .vp-doc th {
-  background: transparent !important;
-  font-size: 12px;
+  background: var(--vp-c-bg-soft) !important;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
   font-weight: 600;
   border: none !important;
-  border-bottom: 0.5px solid var(--vp-c-divider) !important;
-  border-top: none !important;
   padding: 8px 12px;
   word-break: break-word;
   vertical-align: top;
 }
 
-/* header 整列上方不要線 */
+/* 表頭：整列淺底、兩端圓角 */
+.vp-doc th:first-child { border-radius: var(--ui-radius) 0 0 var(--ui-radius); }
+.vp-doc th:last-child  { border-radius: 0 var(--ui-radius) var(--ui-radius) 0; }
+.vp-doc th:only-child  { border-radius: var(--ui-radius); }
+
 .vp-doc thead tr {
   border-top: none !important;
   background: transparent !important;
@@ -139,8 +263,8 @@ body {
   background: transparent !important;
   font-size: 14px;
   border: none !important;
-  border-bottom: 0.5px solid var(--vp-c-divider) !important;
-  padding: 8px 12px;
+  border-bottom: 1px solid var(--vp-c-divider) !important;
+  padding: 10px 12px;
   word-break: break-word;
   vertical-align: top;
 }
@@ -158,9 +282,10 @@ body {
 /* ── Link Card (Bookmark) ── */
 .link-card {
   display: block;
-  border: 0.5px solid var(--vp-c-divider);
+  border: 1px solid var(--vp-c-divider);
   padding: 14px 16px;
   margin: 16px 0;
+  border-radius: var(--ui-radius);
   text-decoration: none !important;
   color: inherit;
   transition: background 150ms ease;
@@ -194,8 +319,9 @@ body {
 }
 
 .vp-doc figcaption {
-  font-size: 12px;
-  color: var(--vp-c-text-3);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--vp-c-text-2);
   text-align: center;
   margin-top: 8px;
 }
@@ -238,6 +364,7 @@ body {
 .VPFooter .copyright {
   color: #c6c6c6 !important;
   font-size: 12px;
+  font-weight: 400;
 }
 
 /* ══════════════════════════════════════════════════════
@@ -248,10 +375,11 @@ body {
   max-width: 1152px;
   margin: 40px auto 48px;
 }
-.draft-banner a { color: #044317; text-decoration: underline; }
+.draft-banner a { color: var(--vp-c-brand-1); text-decoration: underline; }
 
 .vp-doc blockquote {
   border-left: 2px solid var(--vp-c-divider);
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
   background: var(--vp-c-bg-soft);
   padding: 8px 16px;
   font-size: 14px;
@@ -262,7 +390,8 @@ body {
   display: block;
   margin: 0 auto;
   max-width: 100%;
-  border: 0.5px solid var(--vp-c-divider);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ui-radius);
 }
 
 @media print {

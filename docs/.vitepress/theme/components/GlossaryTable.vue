@@ -62,10 +62,13 @@ function reset() {
   <div class="Glossary">
     <div class="controls">
       <label class="search-label" for="glossary-search">搜尋術語</label>
-      <input
-        id="glossary-search" v-model="query" class="search" type="search"
-        placeholder="輸入英文、縮寫或中文" autocomplete="off" spellcheck="false"
-      />
+      <div class="search-box">
+        <span class="ui-icon icon-search" />
+        <input
+          id="glossary-search" v-model="query" class="search" type="search"
+          placeholder="輸入英文、縮寫或中文" autocomplete="off" spellcheck="false"
+        />
+      </div>
       <div class="filters" role="group" aria-label="依手冊篩選">
         <button type="button" :aria-pressed="manual === -1" @click="manual = -1">
           全部 <span class="count">{{ entries.length }}</span>
@@ -128,35 +131,39 @@ function reset() {
 .Glossary { margin-top: 24px; }
 
 .search-label { display: block; margin-bottom: 8px; font-size: 14px; line-height: 20px; color: var(--vp-c-text-2); }
+.search-box { position: relative; }
+.search-box .ui-icon { position: absolute; top: 10px; left: 12px; width: 28px; height: 28px; color: var(--vp-c-text-2); pointer-events: none; }
 .search {
   width: 100%;
   height: 48px;
-  padding: 0 16px;
-  border: 0;
-  border-bottom: 1px solid var(--vp-c-text-2);
+  padding: 0 16px 0 48px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   font-size: 16px;   /* 小於 16px 時 iOS 會自動放大頁面 */
 }
 .search::placeholder { color: var(--vp-c-text-2); }
+.search:hover { border-color: var(--vp-c-divider); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .Glossary button {
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ui-radius);
   font-size: 14px;
   color: var(--vp-c-text-1);
   transition: border-color 150ms ease;
 }
-.Glossary button:hover { border-color: var(--vp-c-brand-1); }
+.Glossary button:hover { border-color: var(--ui-border-hover); }
 .Glossary button[aria-pressed='true'] {
-  border-color: var(--vp-c-brand-1);
+  border-color: transparent;
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
   font-weight: 600;
 }
-.count { margin-left: 4px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.count { margin-left: 4px; font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
 
 .search:focus-visible,
 .Glossary button:focus-visible,
@@ -165,7 +172,7 @@ function reset() {
 
 .ambiguous { margin: 24px 0 0; font-size: 14px; line-height: 22px; }
 .ambiguous summary { padding: 8px 0; color: var(--vp-c-brand-1); cursor: pointer; }
-.ambiguous dl { margin: 8px 0 0; padding: 16px; background: var(--vp-c-bg-soft); }
+.ambiguous dl { margin: 8px 0 0; padding: 16px 20px; border-radius: var(--ui-radius); background: var(--vp-c-bg-soft); }
 .ambiguous dl > div + div { margin-top: 12px; }
 .ambiguous dt { font-weight: 600; }
 .ambiguous dd { margin: 0; color: var(--vp-c-text-2); }
@@ -179,9 +186,10 @@ function reset() {
   text-align: center;
   font-size: 14px;
   line-height: 20px;
+  border-radius: 6px;
   text-decoration: none;
 }
-.letters a:hover { background: var(--vp-c-bg-soft); }
+.letters a:hover { background: var(--vp-c-brand-soft); }
 
 .empty { padding: 32px 0; }
 .empty p { margin: 0 0 16px; }
@@ -190,7 +198,7 @@ function reset() {
   margin: 40px 0 0;
   padding: 0 0 8px;
   border-top: 0;
-  border-bottom: 1px solid var(--vp-c-text-2);
+  border-bottom: 1px solid var(--vp-c-divider);
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;

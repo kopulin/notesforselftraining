@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-25 — 介面細節調整（圖示與元件）
+
+- **依據**：使用者的 Figma「Library for ClaudeCode」，參考 Web Component（元件）與 Icon Farm（圖示）。配色維持原本的 Carbon 綠。
+- **取代先前作法**：原本的「全站方角」改為圓角，控制項 8px、卡片 16px。數值集中在 `theme/custom.css` 開頭的 `--ui-*` 變數。
+- **圖示**：手冊首頁與入口首頁的 emoji 改用 Figma 圖示，SVG 在 `theme/icons/`，清單在 `theme/icons.css`。`features` 的 `icon` 與 `portal.ts` 的 `icon` 都只填圖示名稱。
+- **引用區塊換行**：原稿每項一行的來源說明、圖例與公式，現在照原稿換行顯示（`config.ts` 的 `blockquote-breaks`）。
+- **未改**：譯文內容。tccc-notes 與 CBRN 網站仍是舊樣式。
+
+---
+
 ## 2026-12-24 — 術語表更新並做成網站頁面
 
 - **頁面**：`/glossary`，全部手冊合併一張，可搜尋、依手冊篩選，出處連回各章。元件為 `theme/components/GlossaryTable.vue`。

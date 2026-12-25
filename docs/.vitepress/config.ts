@@ -172,7 +172,7 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', {
-      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap',
       rel: 'stylesheet'
     }]
   ],
@@ -241,7 +241,27 @@ export default defineConfig({
     }
   },
 
+  // 手冊首頁 features 的 icon 只寫圖示名稱（見 theme/icons.css），在這裡轉成標籤
+  transformPageData(pageData) {
+    for (const f of pageData.frontmatter.features ?? []) {
+      if (/^[a-z-]+$/.test(f.icon)) f.icon = `<span class="ui-icon icon-${f.icon}"></span>`
+    }
+  },
+
   markdown: {
-    lineNumbers: false
+    lineNumbers: false,
+    // 引用區塊（來源說明、圖例）原稿每項一行，換行照樣顯示
+    config(md) {
+      md.core.ruler.push('blockquote-breaks', ({ tokens }) => {
+        let depth = 0
+        for (const t of tokens) {
+          if (t.type === 'blockquote_open') depth++
+          else if (t.type === 'blockquote_close') depth--
+          else if (depth && t.type === 'inline') {
+            for (const c of t.children ?? []) if (c.type === 'softbreak') c.type = 'hardbreak'
+          }
+        }
+      })
+    }
   }
 })
