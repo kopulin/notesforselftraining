@@ -19,10 +19,7 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
             :target="i.link ? '_self' : undefined"
             :class="['card', { planned: !i.link }]"
           >
-            <span class="top">
-              <span :class="['ui-icon', 'main-icon', `icon-${i.icon}`]" />
-              <span v-if="i.link" :class="['ui-icon', 'go', i.link.startsWith('/') ? 'icon-arrow-right' : 'icon-new-window']" />
-            </span>
+            <span :class="['ui-icon', 'main-icon', `icon-${i.icon}`]" />
             <span class="code">{{ i.code }}</span>
             <span class="title">{{ i.title }}</span>
             <span class="details">{{ i.details }}</span>
@@ -39,13 +36,14 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
 
 <style scoped>
 /* 首頁內文會套 .vp-doc 樣式，標題線與清單間距在這裡歸零 */
-.group + .group { margin-top: 48px; }
+.group + .group { margin-top: 40px; }
 
 .group-title {
   margin: 0 0 16px;
-  padding: 0;
+  padding: 0 0 8px;
   border-top: 0;
-  font-size: 18px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 20px;
   font-weight: 600;
   line-height: 28px;
   color: var(--vp-c-text-1);
@@ -62,49 +60,39 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
 
 .cards li { margin: 0; }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .cards { grid-template-columns: repeat(4, 1fr); } }
 
+/* 樣式與尺寸比照 tccc-notes 的章節卡片 */
 .card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 20px;
-  border: 1px solid var(--vp-c-divider);
+  padding: 24px;
+  border: 1px solid var(--vp-c-bg-soft);
   border-radius: var(--ui-radius-card);
-  background: var(--ui-card-bg);
+  background: var(--vp-c-bg-soft);
   color: inherit;
   font-weight: 400;
   text-decoration: none;
-  transition: border-color 200ms ease, box-shadow 200ms ease;
+  transition: border-color 250ms ease;
 }
-a.card:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
+a.card:hover { border-color: var(--vp-c-brand-1); }
 a.card:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 
-.top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
-/* 圖示原檔四周有留白，往外推讓筆畫對齊文字左緣 */
-.main-icon { width: 48px; height: 48px; margin: -8px 0 -8px -8px; color: var(--vp-c-brand-1); }
-.go { color: var(--vp-c-text-3); transition: color 200ms ease, transform 200ms ease; }
-.go.icon-new-window { width: 22px; height: 22px; }
-a.card:hover .go { color: var(--vp-c-brand-1); }
-a.card:hover .go.icon-arrow-right { transform: translateX(2px); }
-
+.main-icon { width: 40px; height: 40px; margin-bottom: 20px; color: var(--vp-c-text-1); }
 .code { font-size: 12px; line-height: 16px; color: var(--vp-c-text-2); }
-.title { margin-top: 4px; font-size: 18px; font-weight: 600; line-height: 28px; color: var(--vp-c-text-1); }
-.details { margin: 4px 0 20px; font-size: 14px; line-height: 22px; color: var(--vp-c-text-2); }
+.title { margin-top: 4px; text-wrap: balance; font-size: 16px; font-weight: 600; line-height: 24px; color: var(--vp-c-text-1); }
+.details { margin: 8px 0 20px; font-size: 14px; line-height: 24px; color: var(--vp-c-text-2); }
 
-.tags { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--vp-c-divider); }
+.tags { display: flex; gap: 8px; margin-top: auto; }
 .tag { padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; line-height: 20px; }
 .tag.translation { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
-.tag.note { background: var(--ui-tag-bg); color: var(--vp-c-text-1); }
+.tag.note { background: var(--vp-c-bg-mute); color: var(--vp-c-text-1); }
 .tag.status { background: var(--ui-caution-bg); color: var(--ui-caution-text); }
 
-.card.planned { border-color: transparent; background: var(--vp-c-bg-soft); }
+/* 準備中：不可點，用虛線框與淡色區分 */
+.card.planned { border: 1px dashed var(--vp-c-divider); background: transparent; }
+.card.planned .main-icon,
 .card.planned .title { color: var(--vp-c-text-2); }
-.card.planned .main-icon { color: var(--vp-c-text-2); }
-.card.planned .tag { background: var(--ui-tag-bg); color: var(--vp-c-text-2); }
-
-@media (prefers-reduced-motion: reduce) {
-  .card, .go { transition: none; }
-  a.card:hover .go.icon-arrow-right { transform: none; }
-}
+.card.planned .tag { background: var(--vp-c-bg-mute); color: var(--vp-c-text-2); }
 </style>

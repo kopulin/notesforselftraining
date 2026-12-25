@@ -31,11 +31,9 @@
 
   /* 元件細節（參考 Figma「Library for ClaudeCode」的 Web Component） */
   --ui-radius:       8px;   /* 按鈕、輸入框、選單、提示區塊 */
-  --ui-radius-card:  16px;  /* 卡片 */
-  --ui-card-bg:      #ffffff;
+  --ui-radius-card:  12px;  /* 卡片 */
   --ui-border-hover: #a8a8a8;
   --ui-shadow-card:  0 4px 8px rgba(22, 22, 22, 0.06), 0 1px 3px rgba(22, 22, 22, 0.08);
-  --ui-tag-bg:       #ececec;
   --ui-caution-bg:     rgba(241, 194, 27, 0.16);
   --ui-caution-border: rgba(241, 194, 27, 0.55);
   --ui-caution-text:   #684e00;
@@ -71,10 +69,8 @@
   --vp-c-divider:    #393939;
   --vp-c-border:     #393939;
 
-  --ui-card-bg:      #1e1e1e;
   --ui-border-hover: #6f6f6f;
   --ui-shadow-card:  0 4px 12px rgba(0, 0, 0, 0.4);
-  --ui-tag-bg:       #393939;
   --ui-caution-bg:     rgba(241, 194, 27, 0.12);
   --ui-caution-border: rgba(241, 194, 27, 0.35);
   --ui-caution-text:   #f1c21b;
@@ -136,24 +132,15 @@ body {
   .VPHero .main .tagline { font-size: 18px; line-height: 28px; }
 }
 
-/* ── 手冊首頁的章節卡片 ── */
-.VPFeature.VPLink,
-.VPFeature {
-  border-color: var(--vp-c-divider);
-  border-radius: var(--ui-radius-card);
-  background-color: var(--ui-card-bg);
-  transition: border-color 200ms ease, box-shadow 200ms ease;
-}
-.VPFeature.link:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
-.VPFeature .box { padding: 20px; }
-/* 圖示不加底色；原檔四周有留白，往外推讓筆畫對齊文字左緣 */
+/* ── 手冊首頁的章節卡片：尺寸沿用 VitePress 預設，與 tccc-notes 一致，只換圖示 ── */
 .VPFeature .box .icon {
-  margin: -8px 0 8px -8px;
+  width: 40px;
+  height: 40px;
   background-color: transparent;
-  color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
 }
-.VPFeature .icon .ui-icon { width: 48px; height: 48px; }
-.VPFeature .details { padding-top: 4px; font-weight: 400; line-height: 22px; }
+.VPFeature .icon .ui-icon { width: 40px; height: 40px; }
+.VPFeature .box .details { font-weight: 400; }
 
 /* ── 上一章／下一章 ── */
 .VPDocFooter .pager-link { border-radius: var(--ui-radius); }
