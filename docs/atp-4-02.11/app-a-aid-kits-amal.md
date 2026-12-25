@@ -121,11 +121,11 @@ status: published
 
 ---
 
-## A.4　陸軍戰鬥救生員背包
+## A.4　陸軍戰鬥救護員背包
 
 **A-7.** 美國陸軍 CLS 攜帶一個小型急救背包，亦歸類為**醫療裝備組（medical equipment set, MES）**，內含用於控制出血、解除張力性氣胸及執行其他處置的補給品。**CLS 背包的核定依據為 CTA 8-100**，單位配發基準為**每班、每車組、每小組一個**，由單位指揮官決定。關於 MES 內補給品的現行清單，請參閱陸軍醫療後勤司令部網站的「醫療物資資訊入口（Medical Materiel Information Portal）」頁籤，該頁由美國陸軍醫療物資局管理。**規定裝填清單可在「單位裝配碼（unit assemblage code, UAC）245#」、品名為 MES CLS 之下查得。** UAC 代碼中的「#」是佔位符——最後一個字元會隨裝配清單更新而變動。**本準則出版時，MES CLS 的現行版本為 UAC 245C。** 第 220 頁的**表 A-4** 即為 UAC 245C 的 MES CLS 補給品清單。**清點與裝填 MES CLS 時，應使用最新且現行有效的裝配清單。**
 
-### 表 A-4　美國陸軍戰鬥救生員補給品
+### 表 A-4　美國陸軍戰鬥救護員補給品
 
 | 品名 | 發放單位 | 數量 |
 |---|---|---|
@@ -195,18 +195,18 @@ status: published
 
 ---
 
-## A.7　美國陸戰隊戰鬥救生員背包
+## A.7　美國陸戰隊戰鬥救護員背包
 
 **A-15.** 美國陸戰隊 CLS 攜帶一個小型急救背包，內含用於控制出血、解除張力性氣胸及執行其他處置的補給品。**表 A-5** 即為 UAC 245C 的 MES CLS 補給品清單。清點與裝填 MES CLS 時，應使用最新且現行有效的裝配清單。
 
-**A-16.** **表 A-5．美國陸戰隊戰鬥救生員補給品。** 美國陸戰隊 CLS 攜帶一個小型急救背包，內含用於控制出血、解除張力性氣胸及執行其他處置的補給品。第 222 頁的**表 A-5** 即為 UAC 245C 的 MES CLS 補給品清單。清點與裝填 MES CLS 時，應使用最新且現行有效的清單。
+**A-16.** **表 A-5．美國陸戰隊戰鬥救護員補給品。** 美國陸戰隊 CLS 攜帶一個小型急救背包，內含用於控制出血、解除張力性氣胸及執行其他處置的補給品。第 222 頁的**表 A-5** 即為 UAC 245C 的 MES CLS 補給品清單。清點與裝填 MES CLS 時，應使用最新且現行有效的清單。
 
 > **譯註（原文段落重複與可能誤植）**：
 > ・**A-16 是 A-15 的重複**，且 A-16 開頭直接把表格標題「Table A-5. Combat lifesaver supplies for the USMC.」寫成了段落正文。
 > ・A-15 原文「packing **eh** MES CLS」為「**the**」之誤植。
 > ・兩段皆稱表 A-5 為「UAC **245C** 的 MES CLS」，但 **245C 是 A-7 段所述陸軍 MES CLS 的裝配碼**；陸戰隊清單沿用同一組 UAC 疑為複製貼上所致。譯文照錄，不予修正。
 
-### 表 A-5　美國陸戰隊戰鬥救生員補給品
+### 表 A-5　美國陸戰隊戰鬥救護員補給品
 
 | 品名 | 發放單位 | 數量 |
 |---|---|---|
@@ -219,7 +219,7 @@ status: published
 | 止血帶（Tourniquet） | EA（條） | 3 |
 | 戰鬥護眼罩（Combat Eye Shield） | EA（個） | 2 |
 | Combat Gauze XL 止血紗布 4×4 英寸（約 10×10 公分） | EA（片） | 3 |
-| 戰鬥救生員提袋（Combat Life Saver Bag） | EA（個） | 1 |
+| 戰鬥救護員提袋（Combat Life Saver Bag） | EA（個） | 1 |
 | 戰鬥醫務膠帶 50（Combat Medical Tape 50） | EA（卷） | 1 |
 | 國防部 DD Form 1380 | EA（份） | 5 |
 | 減壓針 14 號（Decompression Needle 14GA），減壓針 14 號（Decompression Needle 14GA） | EA（支） | 4 |
@@ -230,7 +230,7 @@ status: published
 | SAM 夾板（SAM Splint） | EA（個） | 1 |
 | Surgilube 潤滑劑包 5 公克 144 包裝 | EA（包） | 2 |
 | 創傷剪（Trauma Shears） | EA（把） | 1 |
-| 戰鬥救生員創傷背包—狼棕色（Combat Lifesaver Trauma Bag-Coyote） | EA（個） | 1 |
+| 戰鬥救護員創傷背包—狼棕色（Combat Lifesaver Trauma Bag-Coyote） | EA（個） | 1 |
 
 > **圖例（Legend）**：
 > ・**EA** — 個／件（each）　・**FR** — French（導管外徑規格）
