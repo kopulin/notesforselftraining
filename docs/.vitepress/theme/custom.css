@@ -146,13 +146,13 @@ body {
 }
 .VPFeature.link:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow-card); }
 .VPFeature .box { padding: 20px; }
-.VPFeature .icon {
-  margin-bottom: 16px;
-  border-radius: var(--ui-radius);
-  background-color: var(--vp-c-brand-soft);
+/* 圖示不加底色；原檔四周有留白，往外推讓筆畫對齊文字左緣 */
+.VPFeature .box .icon {
+  margin: -8px 0 8px -8px;
+  background-color: transparent;
   color: var(--vp-c-brand-1);
 }
-.VPFeature .icon .ui-icon { width: 36px; height: 36px; }
+.VPFeature .icon .ui-icon { width: 48px; height: 48px; }
 .VPFeature .details { padding-top: 4px; font-weight: 400; line-height: 22px; }
 
 /* ── 上一章／下一章 ── */

@@ -20,7 +20,7 @@ const href = (link: string) => (link.startsWith('/') ? withBase(link) : link)
             :class="['card', { planned: !i.link }]"
           >
             <span class="top">
-              <span class="tile"><span :class="['ui-icon', `icon-${i.icon}`]" /></span>
+              <span :class="['ui-icon', 'main-icon', `icon-${i.icon}`]" />
               <span v-if="i.link" :class="['ui-icon', 'go', i.link.startsWith('/') ? 'icon-arrow-right' : 'icon-new-window']" />
             </span>
             <span class="code">{{ i.code }}</span>
@@ -81,16 +81,8 @@ a.card:hover { border-color: var(--ui-border-hover); box-shadow: var(--ui-shadow
 a.card:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
 
 .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
-.tile {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--ui-radius);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-}
-.tile .ui-icon { width: 36px; height: 36px; }
+/* 圖示原檔四周有留白，往外推讓筆畫對齊文字左緣 */
+.main-icon { width: 48px; height: 48px; margin: -8px 0 -8px -8px; color: var(--vp-c-brand-1); }
 .go { color: var(--vp-c-text-3); transition: color 200ms ease, transform 200ms ease; }
 .go.icon-new-window { width: 22px; height: 22px; }
 a.card:hover .go { color: var(--vp-c-brand-1); }
@@ -108,7 +100,7 @@ a.card:hover .go.icon-arrow-right { transform: translateX(2px); }
 
 .card.planned { border-color: transparent; background: var(--vp-c-bg-soft); }
 .card.planned .title { color: var(--vp-c-text-2); }
-.card.planned .tile { background: var(--ui-tag-bg); color: var(--vp-c-text-2); }
+.card.planned .main-icon { color: var(--vp-c-text-2); }
 .card.planned .tag { background: var(--ui-tag-bg); color: var(--vp-c-text-2); }
 
 @media (prefers-reduced-motion: reduce) {
